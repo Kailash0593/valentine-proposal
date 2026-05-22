@@ -1,0 +1,655 @@
+:root {
+  /* Typography */
+  --font-cute: 'Fredoka', 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-main: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Color Palette */
+  --color-bg-start: #ffe5ec;
+  --color-bg-mid: #ffc2d1;
+  --color-bg-end: #f3e8ff;
+  --color-pink-primary: #ff477e;
+  --color-pink-hover: #ff5c8a;
+  --color-pink-light: #ff85a1;
+  --color-lavender: #eae4f9;
+  --color-white-glass: rgba(255, 255, 255, 0.75);
+  --color-white-solid: #ffffff;
+  --color-text-dark: #4a1525;
+  --color-text-muted: #8c5265;
+  --color-no-btn: #a3b1c6;
+  --color-no-hover: #e63946;
+
+  /* Shadows */
+  --shadow-premium: 0 20px 40px rgba(255, 71, 126, 0.15);
+  --shadow-glow: 0 0 25px rgba(255, 71, 126, 0.5);
+  --shadow-button: 0 10px 25px rgba(255, 71, 126, 0.25);
+  --shadow-button-no: 0 10px 25px rgba(74, 21, 37, 0.1);
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --transition-fast: all 0.2s ease;
+}
+
+/* Global Reset & Base Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-main);
+  background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-mid) 50%, var(--color-bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--color-text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Floating Hearts Background Overlay */
+.background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Main Container Card with Premium Glassmorphism */
+.app-container {
+  text-align: center;
+  /* Allow button scaling and animations to spill out playfully without clipping */
+  overflow: visible;
+  animation: cardFadeIn 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  transition: var(--transition-smooth);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header Text styling */
+.proposal-title {
+  font-family: var(--font-cute);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-dark);
+  margin-bottom: 1.5rem;
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+  animation: gentleWobble 4s ease-in-out infinite;
+}
+
+.proposal-subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+/* Cute Chibi Illustration Area */
+.illustration-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 2.5rem auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+/* Pulsing heartbeat for HUGE YES button or standard glowing actions */
+@keyframes heartbeat {
+  0% {
+    transform: scale(var(--yes-scale, 1));
+  }
+
+  14% {
+    transform: scale(calc(var(--yes-scale, 1) * 1.1));
+  }
+
+  28% {
+    transform: scale(var(--yes-scale, 1));
+  }
+
+  42% {
+    transform: scale(calc(var(--yes-scale, 1) * 1.1));
+  }
+
+  70% {
+    transform: scale(var(--yes-scale, 1));
+  }
+}
+
+.heartbeat-active {
+  animation: heartbeat 1.2s infinite ease-in-out;
+}
+
+/* Interactive Buttons Layout */
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 120px;
+  position: relative;
+  margin-top: 1rem;
+}
+
+/* Common Button Styling */
+.btn {
+  font-family: var(--font-cute);
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.85rem 1.75rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-button-no);
+  transition: var(--transition-smooth);
+}
+
+/* YES Button Styles */
+.btn-yes {
+  background: linear-gradient(135deg, var(--color-pink-primary) 0%, var(--color-pink-light) 100%);
+  color: var(--color-white-solid);
+  box-shadow: var(--shadow-button);
+  z-index: 10;
+}
+
+.btn-yes:hover {
+  background: linear-gradient(135deg, var(--color-pink-hover) 0%, var(--color-pink-primary) 100%);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(255, 71, 126, 0.4);
+}
+
+.btn-yes:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Glowing YES when size is huge */
+.btn-yes-glow {
+  box-shadow: var(--shadow-glow);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* NO Button Styles */
+.btn-no {
+  background: var(--color-white-solid);
+  color: var(--color-text-muted);
+  border: 1px solid rgba(74, 21, 37, 0.1);
+  z-index: 5;
+}
+
+.btn-no:hover {
+  background: #fff0f3;
+  color: var(--color-no-hover);
+  border-color: var(--color-pink-light);
+  transform: translateY(-2px);
+}
+
+/* Flee absolute transition class for escaping buttons */
+.btn-no-flee {
+  position: fixed;
+  transition: top 0.25s cubic-bezier(0.19, 1, 0.22, 1), left 0.25s cubic-bezier(0.19, 1, 0.22, 1), transform 0.15s ease;
+  z-index: 999;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Sound Button Toggle Widget */
+.music-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-white-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(74, 21, 37, 0.08);
+  font-size: 1.3rem;
+  transition: var(--transition-smooth);
+}
+
+.music-toggle-btn:hover {
+  transform: scale(1.1) rotate(10deg);
+  background: var(--color-white-solid);
+  box-shadow: 0 10px 24px rgba(255, 71, 126, 0.2);
+}
+
+/* Gentle keyframe animations */
+@keyframes gentleWobble {
+
+  0%,
+  100% {
+    transform: rotate(-1deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(1deg) translateY(-3px);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.65;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Celebration Screen Text Animation */
+.success-yay {
+  font-family: var(--font-cute);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-pink-primary);
+  margin-bottom: 1rem;
+  animation: scaleInBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  text-shadow: 2px 2px 0px #fff;
+}
+
+@keyframes scaleInBounce {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-message {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeInDelay 1s ease-out 0.4s forwards;
+}
+
+@keyframes fadeInDelay {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Typing Caret Animation for that wholesome touch */
+.typing-text::after {
+  content: '|';
+  animation: caretBlink 0.8s steps(2, start) infinite;
+}
+
+@keyframes caretBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 480px) {
+  .app-container {
+    width: 92%;
+    padding: 2rem 1.25rem;
+    border-radius: 24px;
+  }
+
+  .proposal-title {
+    font-size: 1.8rem;
+  }
+
+  .success-yay {
+    font-size: 2.5rem;
+  }
+
+  .btn {
+    font-size: 1.05rem;
+    padding: 0.75rem 1.35rem;
+  }
+
+  .buttons-container {
+    gap: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Dreamy Blushing Pink & Lavender Luxury Stage Curtain overlay
+   ========================================================================== */
+.curtain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  display: flex;
+  cursor: pointer;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4); /* Backdrop shadow when closed */
+  transition: background 1.6s ease;
+}
+
+.curtain-overlay.opening {
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+}
+
+/* Luxurious top valance panel draping across stage */
+.curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18vh;
+  z-index: 100002;
+  /* Radiant satin gradient */
+  background: linear-gradient(
+    180deg,
+    #ffb3c6 0%,
+    #ff7096 30%,
+    #ff477e 75%,
+    #b31a44 100%
+  );
+  box-shadow: 0 8px 30px rgba(74, 21, 37, 0.25), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+  transition: transform 1.6s cubic-bezier(0.76, 0, 0.24, 1);
+  transform: translateY(0);
+}
+
+/* Beautiful vertical drapery folds on valance */
+.curtain-valance::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.2) 0px,
+    rgba(255, 255, 255, 0.15) 20px,
+    rgba(0, 0, 0, 0.18) 40px,
+    rgba(255, 255, 255, 0.0) 60px,
+    rgba(0, 0, 0, 0.2) 80px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Exquisite scalloped lace bottom edge with golden rim */
+.curtain-valance::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-image: radial-gradient(circle at 20px -8px, transparent 15px, #ffd700 16px, #ffd700 19px, #ff477e 20px);
+  background-size: 40px 20px;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.15));
+}
+
+/* Slide valance upwards when opening */
+.curtain-overlay.opening .curtain-valance {
+  transform: translateY(-100%);
+}
+
+/* Left and Right luxurious main drapes */
+.curtain-left,
+.curtain-right {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  /* Shimmering satin warm-pink to luxury lavender gradient */
+  background: 
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.22) 0%,
+      rgba(255, 255, 255, 0.15) 8%,
+      rgba(0, 0, 0, 0.18) 15%,
+      rgba(255, 255, 255, 0.08) 23%,
+      rgba(0, 0, 0, 0.22) 30%,
+      rgba(255, 255, 255, 0.18) 38%,
+      rgba(0, 0, 0, 0.18) 45%,
+      rgba(255, 255, 255, 0.12) 53%,
+      rgba(0, 0, 0, 0.25) 60%,
+      rgba(255, 255, 255, 0.18) 68%,
+      rgba(0, 0, 0, 0.15) 75%,
+      rgba(255, 255, 255, 0.08) 83%,
+      rgba(0, 0, 0, 0.22) 90%,
+      rgba(255, 255, 255, 0.15) 95%,
+      rgba(0, 0, 0, 0.28) 100%
+    ),
+    linear-gradient(135deg, #ffd3df 0%, #ff85a1 35%, #ff477e 70%, #991b3d 100%);
+  background-blend-mode: multiply;
+  transition: transform 1.8s cubic-bezier(0.76, 0, 0.24, 1);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Beautiful star sparkles scattered on curtains */
+.curtain-left::before,
+.curtain-right::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(rgba(255, 215, 0, 0.4) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px);
+  background-size: 80px 80px, 120px 120px;
+  background-position: 0 0, 40px 60px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Beautiful Braided Gold Ribbon Inner Trim vertical borders */
+.curtain-left::after,
+.curtain-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffd700 0px,
+    #ffd700 4px,
+    #cca43b 4px,
+    #cca43b 8px
+  );
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), inset 0 0 4px rgba(0, 0, 0, 0.2);
+  z-index: 100001;
+}
+
+/* Attach trim to center parting edges */
+.curtain-left::after {
+  right: 0;
+}
+
+.curtain-right::after {
+  left: 0;
+}
+
+.curtain-left {
+  transform-origin: left center;
+  box-shadow: inset -15px 0 35px rgba(0, 0, 0, 0.2);
+}
+
+.curtain-right {
+  transform-origin: right center;
+  box-shadow: inset 15px 0 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Open states - slides drapes out gracefully */
+.curtain-overlay.opening .curtain-left {
+  transform: translateX(-100%);
+}
+
+.curtain-overlay.opening .curtain-right {
+  transform: translateX(100%);
+}
+
+/* Blushing premium invitation ribbon badge */
+.curtain-prompt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100005;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1), transform 0.5s ease;
+  pointer-events: none;
+}
+
+.curtain-overlay.opening .curtain-prompt {
+  opacity: 0;
+  transform: translate(-50%, -30%) scale(0.9);
+}
+
+/* Glassmorphism invitation badge with golden outline */
+.curtain-badge {
+  font-family: var(--font-cute);
+  font-size: 1.65rem;
+  font-weight: 700;
+  padding: 1.3rem 2.6rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 238, 243, 0.96) 100%);
+  border: 4px double #ffd700;
+  border-radius: 50px;
+  color: var(--color-text-dark);
+  box-shadow: 0 20px 45px rgba(255, 71, 126, 0.28), 0 0 20px rgba(255, 215, 0, 0.35);
+  animation: pulseGentle 1.8s infinite ease-in-out;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.9);
+}
+
+/* Swaying luxury pull cord */
+.curtain-rope {
+  width: 8px;
+  height: 110px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffd700,
+    #ffd700 4px,
+    #ff477e 4px,
+    #ff477e 8px
+  );
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 6px 15px rgba(74, 21, 37, 0.18);
+  margin-top: 0.5rem;
+  animation: swayCord 3.5s infinite ease-in-out;
+  transform-origin: top center;
+}
+
+/* Beautiful pulsing glowing heart tassel at bottom of cord */
+.curtain-rope::after {
+  content: '💖';
+  font-size: 2.6rem;
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 12px rgba(255, 71, 126, 0.45));
+  animation: pulseHeartTassel 1.5s infinite ease-in-out;
+}
+
+@keyframes swayCord {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes pulseHeartTassel {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    filter: drop-shadow(0 6px 12px rgba(255, 71, 126, 0.45));
+  }
+  50% {
+    transform: translateX(-50%) scale(1.15);
+    filter: drop-shadow(0 8px 16px rgba(255, 71, 126, 0.6)) brightness(1.1);
+  }
+}
+
+@keyframes pulseGentle {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 20px 45px rgba(255, 71, 126, 0.28), 0 0 20px rgba(255, 215, 0, 0.35);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 26px 55px rgba(255, 71, 126, 0.35), 0 0 30px rgba(255, 215, 0, 0.5);
+  }
+}
+
+/* Responsive curtain styles */
+@media (max-width: 480px) {
+  .curtain-badge {
+    font-size: 1.25rem;
+    padding: 0.95rem 1.8rem;
+  }
+  
+  .curtain-valance {
+    height: 14vh;
+  }
+  
+  .curtain-rope {
+    height: 75px;
+  }
+  
+  .curtain-rope::after {
+    font-size: 2.1rem;
+    bottom: -26px;
+  }
+}
