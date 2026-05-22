@@ -52,40 +52,40 @@ export default function ProposalScreen({ onAccept, onInteraction }) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
-      
+
       const now = ctx.currentTime;
-      
+
       // First slide (high to mid)
       const osc1 = ctx.createOscillator();
       const gain1 = ctx.createGain();
       osc1.type = 'triangle';
       osc1.frequency.setValueAtTime(440, now); // A4
       osc1.frequency.exponentialRampToValueAtTime(330, now + 0.2); // E4
-      
+
       gain1.gain.setValueAtTime(0, now);
       gain1.gain.linearRampToValueAtTime(0.18, now + 0.03);
       gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      
+
       osc1.connect(gain1);
       gain1.connect(ctx.destination);
-      
+
       osc1.start(now);
       osc1.stop(now + 0.25);
-      
+
       // Second slide (mid to low, minor harmony shift)
       const osc2 = ctx.createOscillator();
       const gain2 = ctx.createGain();
       osc2.type = 'triangle';
       osc2.frequency.setValueAtTime(311.13, now + 0.15); // Eb4
       osc2.frequency.exponentialRampToValueAtTime(220, now + 0.45); // A3
-      
+
       gain2.gain.setValueAtTime(0, now + 0.15);
       gain2.gain.linearRampToValueAtTime(0.18, now + 0.18);
       gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-      
+
       osc2.connect(gain2);
       gain2.connect(ctx.destination);
-      
+
       osc2.start(now + 0.15);
       osc2.stop(now + 0.5);
     } catch (e) {
@@ -96,7 +96,7 @@ export default function ProposalScreen({ onAccept, onInteraction }) {
   // Play user's custom swoosh.mp3 sound effect from /public folder
   const playSwishSound = () => {
     try {
-      const audio = new Audio('/swoosh.mp3');
+      const audio = new Audio(`${import.meta.env.BASE_URL}swoosh.mp3`);
       audio.volume = 0.45; // Beautiful sweet volume
       audio.play().catch(err => {
         console.warn("Audio play blocked or failed:", err);
